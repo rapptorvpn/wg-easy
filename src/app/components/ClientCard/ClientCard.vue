@@ -37,7 +37,11 @@
         <ClientCardSwitch :client="client" />
         <ClientCardEdit :client="client" />
         <ClientCardQRCode :client="client" />
-        <ClientCardConfig :client="client" />
+        <ClientCardPortList
+          v-if="portForwaringVisible"
+          :client="client"
+          :port-forwarding="portForwarding"
+        />
         <ClientCardOneTimeLinkBtn :client="client" />
       </div>
     </div>
@@ -47,5 +51,8 @@
 <script setup lang="ts">
 defineProps<{
   client: LocalClient;
+  portForwarding: PortForwardingDefinition[];
 }>();
+const config = useRuntimeConfig();
+const portForwaringVisible: boolean = config.public.portForwardingEnabled;
 </script>

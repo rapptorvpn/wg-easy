@@ -33,8 +33,18 @@
 </template>
 
 <script setup lang="ts">
+import { useUnavailablePortsStore } from '~/stores/unavailablePorts';
+
 const globalStore = useGlobalStore();
 const clientsStore = useClientsStore();
+const config = useRuntimeConfig();
+let portForwardingStore: ReturnType<typeof usePortForwardingStore>;
+let unavailablePortsStore: ReturnType<typeof useUnavailablePortsStore>;
+
+if (config.public.portForwardingEnabled) {
+  portForwardingStore = usePortForwardingStore();
+  unavailablePortsStore = useUnavailablePortsStore();
+}
 
 // TODO?: use hover card to show more detailed info without leaving the page
 // or do something like a accordion
@@ -48,6 +58,8 @@ const { resume: resumePolling } = useTimeoutPoll(
       await clientsStore.refresh({
         updateCharts: globalStore.uiShowCharts,
       });
+      portForwardingStore?.refresh();
+      unavailablePortsStore?.refresh();
     } catch (error) {
       console.error(error);
     }

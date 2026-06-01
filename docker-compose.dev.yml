@@ -7,6 +7,7 @@ services:
       - /app/.nuxt
     volumes:
       - /lib/modules:/lib/modules:ro
+      - rapptor_pf_sock:/tmp/rapptor_pf:rw
       # - ./data/:/etc/wireguard
     ports:
       - "51820:51820/udp"
@@ -20,6 +21,8 @@ services:
       - INIT_PORT=51820
       - INIT_USERNAME=testtest
       - INIT_PASSWORD=Qweasdyxcv!2
+      - PORT_FORWARDING_ENABLED=true
+      - RAPPTOR_PORT_FORWARDING_SOCK=/tmp/rapptor_pf/rapptor_pf.sock
 
     develop:
       watch:
@@ -35,3 +38,6 @@ services:
             - package.json
             - pnpm-lock.yaml
             - pnpm-workspace.yaml
+volumes:
+  rapptor_pf_sock:
+    external: true

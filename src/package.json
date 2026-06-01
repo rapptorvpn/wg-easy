@@ -52,6 +52,7 @@
     "reka-ui": "^2.11.0",
     "semver": "^7.8.5",
     "tailwindcss": "^3.4.19",
+    "undici": "^8.4.1",
     "vue": "latest",
     "vue3-apexcharts": "^1.11.3",
     "zod": "^4.6.7"

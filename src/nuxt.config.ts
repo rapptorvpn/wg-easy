@@ -21,6 +21,11 @@ export default defineNuxtConfig({
     storageKey: 'theme',
   },
   css: ['~/app.css'],
+  runtimeConfig: {
+    public: {
+      portForwardingEnabled: process.env.PORT_FORWARDING_ENABLED === 'true',
+    },
+  },
   i18n: {
     // https://i18n.nuxtjs.org/docs/guide/server-side-translations
     experimental: {
